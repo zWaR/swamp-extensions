@@ -1,7 +1,7 @@
 manifestVersion: 1
 name: "@cachehit/mysql-client"
 license: Apache-2.0
-version: "2026.10.29.1"
+version: "2026.12.21.1"
 description: |
   Read-only client for MySQL and Aurora MySQL. Checks connectivity, runs
   parameterized SELECT queries and snapshots table and column metadata, all

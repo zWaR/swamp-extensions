@@ -34,8 +34,8 @@
  */
 // extensions/models/mysql_client/mysql_client.ts
 import { z } from "npm:zod@4";
-import mysql from "npm:mysql2@3.24.6/promise";
-import type { Connection, FieldPacket } from "npm:mysql2@3.24.6/promise";
+import mysql from "npm:mysql2@3.27.0/promise";
+import type { Connection, FieldPacket } from "npm:mysql2@3.27.0/promise";
 import { Buffer } from "node:buffer";
 
 /** Connection settings shared by every method. */
