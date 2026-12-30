@@ -35,7 +35,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for manifest in */manifest.yaml; do
+          for manifest in */manifest.yaml */*/manifest.yaml; do
             dir="$(dirname "$manifest")"
             version="$(yq -r '.version' "$manifest")"
             published="$(swamp extension version --manifest "$manifest" --json | jq -r '.currentPublished // ""')"

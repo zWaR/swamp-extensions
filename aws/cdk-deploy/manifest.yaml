@@ -1,0 +1,59 @@
+manifestVersion: 1
+name: "@cachehit/cdk-deploy"
+license: Apache-2.0
+version: "2026.12.30.1"
+description: |
+  Deploy a stack of an AWS CDK app from a workflow, with a person's approval
+  between the diff and the deployment.
+
+  A deployment starts from a clean checkout of a remote branch, so local
+  edits and the current branch never reach AWS. The app is synthesized once:
+  the assembly that was diffed and approved is the one that is deployed. When
+  the branch moved while the run waited for approval, `deploy` refuses.
+
+  It runs the CDK version the project pins, with the AWS credentials of the
+  environment swamp runs in.
+
+  ## Quick Start
+
+  ```bash
+  swamp extension pull @cachehit/cdk-deploy
+
+  swamp model create @cachehit/cdk-deploy my-app \
+    --global-arg projectDir=~/code/my-app \
+    --global-arg stack=MyStack
+
+  swamp model method run my-app checkout --input runId=1
+  swamp model method run my-app test --input runId=1
+  swamp model method run my-app plan --input runId=1
+  swamp model method run my-app deploy --input runId=1
+  swamp model method run my-app cleanup --input runId=1
+  ```
+
+  The README has a workflow with an approval step.
+
+  ## Methods
+
+  - **checkout**: fetch the branch and check it out into a separate git
+    worktree.
+  - **test**: install dependencies and run the configured checks.
+  - **plan**: synthesize the app and diff the stack. Records whether anything
+    changes and what is removed or replaced.
+  - **deploy**: deploy the planned assembly and record the stack outputs.
+  - **cleanup**: remove the worktree and the assembly.
+repository: "https://github.com/zWaR/swamp-extensions"
+models:
+  - cdk_deploy/cdk_deploy.ts
+labels:
+  - aws
+  - cdk
+  - deployment
+  - infrastructure
+platforms:
+  - linux-x86_64
+  - linux-aarch64
+  - darwin-x86_64
+  - darwin-aarch64
+additionalFiles:
+  - README.md
+  - LICENSE.md
