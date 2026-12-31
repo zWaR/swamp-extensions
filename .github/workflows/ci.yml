@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for config in */deno.json; do
+          for config in */deno.json */*/deno.json; do
             dir="$(dirname "$config")"
             echo "::group::$dir"
             (
@@ -54,7 +54,7 @@ jobs:
         run: |
           set -uo pipefail
           failed=0
-          for manifest in */manifest.yaml; do
+          for manifest in */manifest.yaml */*/manifest.yaml; do
             dir="$(dirname "$manifest")"
             echo "::group::$dir"
             result="$(cd "$dir" && swamp extension quality manifest.yaml --json)"
